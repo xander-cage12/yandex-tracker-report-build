@@ -1,6 +1,6 @@
 # Нативный выпуск 1.36.5, сборка 58
 
-Точка входа: ci/release_1_36_5.py. Драйвер переиспользует цепочку release_1_36_3.py → release_1_36_2.py → release.py. Закреплены версия 1.36.5, сборка 58, исходный коммит 6aef364504eb3cb4285ec2930fd3abd89072d769 (main GitLab) и тег v1.36.5. Пакетный префикс: 1.36.5-<run>-<attempt>. Существующие выпуски не перезаписываются.
+Точка входа: ci/release_1_36_5.py. Драйвер переиспользует цепочку release_1_36_3.py → release_1_36_2.py → release.py. Закреплены версия 1.36.5, сборка 58, исходный коммит f6393dbcf849e684d9b6ad0cc90c31c061d04584 (main GitLab) и тег v1.36.5. Пакетный префикс: 1.36.5-<run>-<attempt>. Существующие выпуски не перезаписываются.
 
 ## Платформы
 
@@ -10,7 +10,7 @@ Linux x64 добавлен в 1.36.5. CLI и GUI собираются в onefile
 
 ## Обязательные проверки
 
-ci/strict_tests_1_36_5.py требует ровно 69 тестов и нулевых failures, errors, skipped, expected_failures и unexpected_successes на каждой платформе. Сохранены генерация и проверка иконок Windows/macOS, helper Windows с -WhatIf, проверка синтаксиса и ad-hoc подписей macOS. Preflight ждёт до 30 минут успешного GitLab CI закреплённого SHA в main.
+ci/strict_tests_1_36_5.py требует ровно 70 тестов и нулевых failures, errors, skipped, expected_failures и unexpected_successes на каждой платформе. Сохранены генерация и проверка иконок Windows/macOS, helper Windows с -WhatIf, проверка синтаксиса и ad-hoc подписей macOS. Preflight ждёт до 30 минут успешного GitLab CI закреплённого SHA в main.
 
 Publish проверяет манифесты всех четырёх платформ: результаты тестов, состав файлов сопровождения, размеры и SHA-256 загруженных архивов. Затем публикуются SHA256SUMS, BUILD-MANIFEST.json и выпуск с русским описанием. Частичный комплект не публикуется.
 

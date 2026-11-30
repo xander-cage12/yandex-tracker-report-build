@@ -1,4 +1,4 @@
-"""Нативный выпуск 1.36.5: исправление дублей задач, 69 обязательных тестов и новая платформа Linux x64."""
+"""Нативный выпуск 1.36.5: исправление дублей задач, 70 обязательных тестов и новая платформа Linux x64."""
 import hashlib
 import json
 import os
@@ -10,12 +10,12 @@ import release_1_36_3 as previous
 
 legacy = previous.legacy
 base = previous.base
-base.SOURCE = "6aef364504eb3cb4285ec2930fd3abd89072d769"
+base.SOURCE = "f6393dbcf849e684d9b6ad0cc90c31c061d04584"
 base.VERSION, base.BUILD = "1.36.5", "58"
 base.PACKAGE = "/packages/generic/yandex-tracker-report/" + base.VERSION + "-" + base.RUN
 base.TARGETS = ("windows-x64", "linux-x64", "macos-x64", "macos-arm64")
 TAG = legacy.TAG = "v" + base.VERSION
-EXPECTED_TESTS = dict(run=69, failures=0, errors=0, skipped=0, expected_failures=0, unexpected_successes=0)
+EXPECTED_TESTS = dict(run=70, failures=0, errors=0, skipped=0, expected_failures=0, unexpected_successes=0)
 COMMON_SUPPORT = ["TRUST_AND_SECURITY.md", "BUILDING.md", "BINARY_SHA256SUMS"]
 LINUX_SUPPORT = ["run_report.sh", "run_report_gui.sh", "README_LINUX.md"]
 LINUX_EXECUTABLES = ["YandexTrackerReport", "YandexTrackerReportCLI"]
@@ -32,7 +32,7 @@ def helpers_for(target):
 def check_tests(info):
     icons = "window-icon-runtime" if info.get("target") == "linux-x64" else "verified"
     if info.get("strict_tests") != EXPECTED_TESTS or info.get("embedded_icons") != icons:
-        raise base.ReleaseError("Не подтверждены все 69 тестов без пропусков или проверка иконок")
+        raise base.ReleaseError("Не подтверждены все 70 тестов без пропусков или проверка иконок")
 
 
 def run(args, cwd=None, extra_env=None, timeout=900, stage="command"):
@@ -164,12 +164,14 @@ def publish():
         "из других проектов и без проекта больше не создают лист «Без проекта».\n"
         "- По документации API Трекера: поиск сортируется по `\"Sort by\": Created ASC`, проект проверяется по `project.primary` "
         "и `project.secondary`, журнал изменений читается по всем страницам через `Link: rel=\"next\"`.\n"
+        "- Поиск прежних установок для переноса настроек пропускает недоступные для чтения соседние каталоги "
+        "(раньше PermissionError мешал запуску GUI).\n"
         "- Журнал выгрузки показывает число повторов, пропущенных связанных задач и итог «основных/связанных».\n"
         "- run_report.bat и run_report_gui.bat: заголовок окна, запасной запуск через `py -3` / `pyw -3`, вывод кода ошибки.\n"
         "- Новая платформа Linux x64: GUI и CLI, run_report.sh, run_report_gui.sh, README_LINUX.md.\n\n"
         "### Проверки\n\n"
         "Исходный коммит: `" + base.SOURCE + "`; GitLab CI закреплённого коммита в main прошёл успешно. "
-        "На Windows x64, Linux x64, macOS Intel и Apple Silicon выполнены все 69 тестов без ошибок и пропусков, "
+        "На Windows x64, Linux x64, macOS Intel и Apple Silicon выполнены все 70 тестов без ошибок и пропусков, "
         "включая 17 регрессионных тестов на дубли на обезличенных данных инцидента. "
         "Проверены готовые CLI --version/--help и запуск GUI, встроенные иконки Windows/macOS, helper Windows с -WhatIf, "
         "синтаксис helper macOS и Linux-скриптов, ad-hoc подписи macOS и SHA-256 загруженных архивов.\n\n"

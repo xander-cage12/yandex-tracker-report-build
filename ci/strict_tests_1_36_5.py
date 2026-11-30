@@ -1,4 +1,4 @@
-"""Строгий запуск всех 69 тестов: ошибки и любые пропуски запрещены."""
+"""Строгий запуск всех 70 тестов: ошибки и любые пропуски запрещены."""
 import json
 import os
 import sys
@@ -11,5 +11,5 @@ summary = dict(run=result.testsRun, failures=len(result.failures), errors=len(re
                skipped=len(result.skipped), expected_failures=len(result.expectedFailures),
                unexpected_successes=len(result.unexpectedSuccesses))
 Path(os.environ["YTR_TEST_RESULTS"]).write_text(json.dumps(summary), encoding="utf-8")
-ok = result.wasSuccessful() and result.testsRun == 69 and not result.skipped and not result.expectedFailures and not result.unexpectedSuccesses
+ok = result.wasSuccessful() and result.testsRun == 70 and not result.skipped and not result.expectedFailures and not result.unexpectedSuccesses
 sys.exit(0 if ok else 1)
