@@ -1,1 +1,1 @@
-{"requested_at":"2026-11-02T19:19:00+03:00","version":"1.36.2","build":"55","source_sha":"3d914a0e1a1dc9d85b032567bf44ce850c0abafb","reason":"Full rebuild after cancelled ARM64 job in run 41477538186"}
+{"requested_at":"2026-11-30T12:20:00+03:00","version":"1.36.5","build":"58","source_sha":"6aef364504eb3cb4285ec2930fd3abd89072d769","targets":["windows-x64","linux-x64","macos-x64","macos-arm64"],"reason":"Исправление дублей задач в отчетах; новая платформа Linux x64"}

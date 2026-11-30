@@ -12,6 +12,7 @@ GH = "https://api.github.com/repos/" + REPO
 GL = "https://gitlab.3-bs.synology.me/api/v4/projects/21"
 WORKFLOW = ".github/workflows/native-release.yml"
 VERSIONS = ("1.36.2", "1.36.1")
+TARGETS = ("windows-x64", "macos-x64", "macos-arm64")
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -117,7 +118,7 @@ def sync(run_id):
                 lines.append("GitHub log archive is unavailable or expired.")
         except Exception:
             lines.append("GitHub log archive could not be transferred; status reporting remains available.")
-    for target in ("windows-x64", "macos-x64", "macos-arm64"):
+    for target in TARGETS:
         log_url, raw = diagnostic(target, run_id, attempt)
         if raw is not None:
             tail = "\n".join(redact(raw.decode("utf-8", errors="replace")).splitlines()[-100:])[-12000:]

@@ -16,8 +16,13 @@ if sys.platform == "darwin":
     if bundle is not None:
         base = bundle.parent
 if not os.access(base, os.W_OK):
-    base = (Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "YandexTrackerReport"
-            if sys.platform == "win32" else Path.home() / "Library/Application Support/YandexTrackerReport")
+    if sys.platform == "win32":
+        base = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "YandexTrackerReport"
+    elif sys.platform == "darwin":
+        base = Path.home() / "Library/Application Support/YandexTrackerReport"
+    else:
+        # Linux: каталог данных пользователя по XDG Base Directory.
+        base = Path(os.environ.get("XDG_DATA_HOME") or (Path.home() / ".local/share")) / "YandexTrackerReport"
 core.SCRIPT_DIR = str(base)
 core.LOG_DIR = str(base / "logs")
 core.DEFAULT_CONFIG_DIR = str(base / "config")
